@@ -1,0 +1,10 @@
+--- /Application/SettingsController.m.orig	2026-12-18 00:27:45.000000000 -0800
++++ /Application/SettingsController.m	2026-12-18 00:31:41.000000000 -0800
+@@ -30,6 +30,7 @@
+ 
+ #import "SettingsController.h"
+ 
++#import <sys/stat.h>
+ #import "Alerts.h"
+ #import "STPrivilegedTask.h"
+ #import "Common.h"

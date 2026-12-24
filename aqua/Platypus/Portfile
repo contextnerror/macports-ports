@@ -50,7 +50,8 @@ worksrcdir          .
 patchfiles          0001-Remove-install-CLI-tool.patch \
                     0002-Remove-Sparkle.patch \
                     0003-Remove-uninstall-feature.patch \
-                    0004-Disable-manual-signing.patch
+                    0004-Disable-manual-signing.patch \
+                    0005-Implicit-chmod.diff
 
 patch.pre_args-replace  -p0 -p1
 
@@ -71,8 +72,8 @@ if {${os.major} >= 22} {
 }
 
 destroot {
-	copy "${build.dir}/build/${xcode.configuration}/${name}.app" \
-		${destroot}${applications_dir}
+    copy "${build.dir}/build/${xcode.configuration}/${name}.app" \
+        ${destroot}${applications_dir}
 
     file copy ${worksrcpath}/Application/Resources/InstallCommandLineTool.sh ${worksrcpath}
     set cli_install_script ${worksrcpath}/InstallCommandLineTool.sh
